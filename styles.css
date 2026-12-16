@@ -1610,6 +1610,11 @@ h2 {
   transform: scaleX(0);
 }
 
+/* Stärke aller Scroll-Bewegungen: 1 = Desktop, auf dem Handy ruhiger (siehe unten) */
+:root {
+  --amp: 1;
+}
+
 .scene {
   position: relative;
   --p: 0;
@@ -1631,7 +1636,7 @@ h2 {
   inset: 0;
   pointer-events: none;
   will-change: transform;
-  transform: translate3d(0, calc(var(--c) * var(--y, 0) * 1vh), 0) scale(calc(1 + var(--k) * var(--s, 0)));
+  transform: translate3d(0, calc(var(--c) * var(--y, 0) * var(--amp) * 1vh), 0) scale(calc(1 + var(--k) * var(--s, 0) * var(--amp)));
 }
 
 .layer-bg {
@@ -1692,7 +1697,7 @@ h2 {
   font-size: min(36vw, 62svh);
   line-height: 0.85;
   letter-spacing: 0.02em;
-  transform: translate3d(0, calc(var(--p) * -22vh), 0) scale(calc(1 + var(--p) * 0.35));
+  transform: translate3d(0, calc(var(--p) * -22vh * var(--amp)), 0) scale(calc(1 + var(--p) * 0.35 * var(--amp)));
   opacity: calc(1 - var(--p) * 0.9);
 }
 
@@ -1747,7 +1752,7 @@ h2 {
 .hero-content {
   position: relative;
   z-index: 5;
-  transform: translate3d(0, calc(var(--p) * -16vh), 0);
+  transform: translate3d(0, calc(var(--p) * -16vh * var(--amp)), 0);
   opacity: calc(1 - var(--p) * 1.8);
 }
 
@@ -1910,7 +1915,7 @@ h2 {
   white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: 2px rgba(255, 178, 31, 0.7);
-  transform: translate3d(calc(var(--c) * -18vw), 0, 0);
+  transform: translate3d(calc(var(--c) * -18vw * var(--amp)), 0, 0);
 }
 
 .scene--chapter .layer-person {
@@ -1999,8 +2004,27 @@ h2 {
 
 /* ---------- Mobil ---------- */
 @media (max-width: 900px) {
+  /* Handy: Bewegungen deutlich ruhiger */
+  :root {
+    --amp: 0.4;
+  }
+
   .hero {
-    height: 145svh;
+    height: 135svh;
+  }
+
+  .hero-word span,
+  .hero .layer-person img {
+    animation-duration: 1.8s;
+  }
+
+  .layer-fx {
+    opacity: 0.3;
+  }
+
+  .scene-title span {
+    transform: none;
+    transition: opacity 0.4s linear;
   }
 
   .hero-shade::after {
@@ -2043,7 +2067,7 @@ h2 {
 
   .spot-number,
   .spot-person {
-    transform: translate3d(0, calc((1 - var(--rise)) * 30vh - var(--show) * 14svh), 0);
+    transform: translate3d(0, calc((1 - var(--rise)) * 12vh - var(--show) * 14svh), 0);
   }
 
   .spot-number {
@@ -2063,7 +2087,7 @@ h2 {
 
   .spot-card {
     padding: 1.5rem;
-    transform: translate3d(0, calc((1 - var(--show)) * 10vh), 0);
+    transform: translate3d(0, calc((1 - var(--show)) * 4vh), 0);
   }
 
   .spot-card .section-lead {
@@ -2071,7 +2095,7 @@ h2 {
   }
 
   .scene--chapter {
-    height: 160svh;
+    height: 150svh;
   }
 
   .scene--chapter .layer-person {
