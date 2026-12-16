@@ -1961,6 +1961,11 @@ h2 {
   transform: translate3d(0, calc((1 - clamp(0, calc((var(--p) - 0.08) * 16 - var(--i)), 1)) * 0.4em), 0);
 }
 
+/* Rudern-Foto: Bank ist im Original rechts angeschnitten -> bündig am rechten Rand */
+.scene--chapter[data-chapter="story"] .layer-person {
+  padding-right: 0;
+}
+
 .scene--mono .scene-word {
   -webkit-text-stroke-color: rgba(255, 255, 255, 0.55);
 }
@@ -2105,6 +2110,10 @@ h2 {
 
   .scene--chapter .layer-person img {
     height: 70svh;
+  }
+
+  .scene--chapter[data-chapter="story"] .layer-person {
+    justify-content: flex-end;
   }
 
   .scene-shade {

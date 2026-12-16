@@ -50,10 +50,10 @@ window.SITE = {
   // (Dateinamen ohne "-1200.webp"/"-2400.webp" bzw. "-900.webp"/"-1800.webp").
   scenes: {
     story: {
-      bg: "assets/layers/rings",
-      person: "assets/layers/cut-rings",
+      bg: "assets/layers/row",
+      person: "assets/layers/cut-row",
       word: "Grind",
-      eyebrow: "2015 · Comeback",
+      eyebrow: "2017 · Einarmiges Rudern",
       title: "Nach der Verletzung wieder zurück.",
       mono: true,
     },
