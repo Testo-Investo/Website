@@ -539,7 +539,7 @@ if (reduceMotion) {
 }
 
 /* ---------- Hero-Video ---------- */
-// Lädt erst nach dem ersten Bild (schneller Start), kleinere Datei auf dem Handy,
+// Startet sofort beim Laden der Seite, kleinere Datei auf dem Handy,
 // gar nicht bei "Bewegung reduzieren" oder Datensparmodus. Pausiert außerhalb des Sichtfelds.
 const heroVideo = document.getElementById("heroVideo");
 const saveData = navigator.connection && navigator.connection.saveData;
@@ -553,6 +553,5 @@ if (heroVideo && !reduceMotion && !saveData) {
       else heroVideo.pause();
     }).observe(document.getElementById("hero"));
   };
-  if (document.readyState === "complete") setTimeout(startVideo, 200);
-  else window.addEventListener("load", () => setTimeout(startVideo, 200), { once: true });
+  startVideo();
 }
