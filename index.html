@@ -3,210 +3,462 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Testo · Iron Journey</title>
-  <meta name="description" content="Testo · Iron Journey – 22 Jahre Bodybuilding, von 70 auf 115 kg: meine Geschichte, Wettkämpfe, Shootings und die Topform 2026.">
-  <meta name="theme-color" content="#0b0b0d">
+  <title>Testo-Investo Krypto · Stark investieren</title>
+  <meta name="description" content="Testo-Investo Krypto: Einstieg in die Krypto-Welt, Wallet und Börse einrichten, Trading lernen und bessere Investment-Entscheidungen treffen – mit der Disziplin aus 22 Jahren Bodybuilding.">
+  <meta name="theme-color" content="#070708">
   <link rel="canonical" href="https://testo-investo.github.io/Website/">
 
-  <!-- Icons -->
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Vorschau beim Teilen (WhatsApp, Instagram, Facebook, X) -->
-  <!-- Bei eigener Domain: die drei Adressen mit https://testo-investo.github.io/Website/ anpassen -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Testo · Iron Journey">
+  <meta property="og:site_name" content="Testo-Investo Krypto">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:title" content="Testo · Iron Journey">
-  <meta property="og:description" content="22 Jahre Bodybuilding, von 70 auf 115 kg: meine Geschichte, Wettkämpfe, Shootings und die Topform 2026.">
+  <meta property="og:title" content="Testo-Investo Krypto · Stark investieren">
+  <meta property="og:description" content="Krypto-Einstieg, Wallet, Börse, Trading und Coaching – mit Plan, Disziplin und Geduld wie im Gym.">
   <meta property="og:url" content="https://testo-investo.github.io/Website/">
-  <meta property="og:image" content="https://testo-investo.github.io/Website/assets/og-image.jpg">
+  <meta property="og:image" content="https://testo-investo.github.io/Website/assets/krypto/og-krypto.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Testo in Topform 2026 – Bodybuilding seit 2004, 70 auf 115 kg">
   <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/layers/hero-poster.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/layers/cut-deadlift-900.webp"
-    imagesrcset="assets/layers/cut-deadlift-900.webp 1010w, assets/layers/cut-deadlift-1800.webp 2020w"
-    imagesizes="(min-width: 901px) 62vw, 120vw">
+  <link rel="preload" as="image" href="assets/krypto/gym-1200.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=20261216j">
+  <link rel="stylesheet" href="krypto.css?v=20261216a">
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
   <header class="nav" id="nav">
     <div class="nav-inner">
-      <a href="#top" class="logo">TESTO<span>.</span></a>
+      <a href="#top" class="logo" aria-label="Testo-Investo Krypto – nach oben">
+        <span class="logo-coin" aria-hidden="true">₿</span>
+        <span>TESTO<b>-</b>INVESTO</span>
+      </a>
       <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span>
       </button>
       <nav class="nav-links" id="navLinks">
+        <a href="#konzept">Konzept</a>
+        <a href="#programm">Programm</a>
+        <a href="#trainingsplan">Trainingsplan</a>
         <a href="#ueber-mich">Über mich</a>
-        <a href="#story">Story</a>
-        <a href="#buehne">Bühne</a>
-        <a href="#shooting">Shooting</a>
-        <a href="#transformation">Transformation</a>
-        <a href="#progress">Progress</a>
-        <a href="#kraft">Zahlen</a>
-        <a href="#kontakt" class="nav-cta">Kontakt</a>
+        <a href="#pakete">Pakete</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt" class="nav-cta">Erstgespräch</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO: mehrere Bildebenen + Hintergrundvideo, scroll-gesteuert (script.js -> "Scroll-Szenen") -->
-    <section class="hero scene scene--hero" id="hero" data-scene>
-      <div class="scene-sticky">
-        <div class="layer layer-bg" style="--y:-6;--s:0.18">
-          <video class="hero-video" id="heroVideo" muted playsinline loop preload="auto" aria-hidden="true"
-            poster="assets/layers/hero-poster.webp"
-            data-src-sm="assets/video/hero-gym-720.mp4" data-src-lg="assets/video/hero-gym-1080.mp4"></video>
+
+    <!-- ============ HERO: Video + Bildebenen, scroll-gesteuert ============ -->
+    <section class="scene hero" data-scene style="--len: 220vh" aria-label="Start">
+      <div class="sticky">
+        <div class="layer hero-bg">
+          <video class="hero-video" id="heroVideo" muted playsinline preload="none" aria-hidden="true"
+            poster="assets/krypto/gym-1200.webp"
+            data-src-sm="assets/video/krypto-hero-720.mp4" data-src-lg="assets/video/krypto-hero-1080.mp4"></video>
         </div>
-        <div class="hero-word" aria-hidden="true"><span>IRON</span></div>
-        <div class="layer layer-person" style="--y:6;--s:0.1">
+        <div class="hero-word" aria-hidden="true"><span>INVESTO</span></div>
+        <div class="layer hero-person">
           <img src="assets/layers/cut-deadlift-900.webp"
             srcset="assets/layers/cut-deadlift-900.webp 1010w, assets/layers/cut-deadlift-1800.webp 2020w"
-            sizes="(min-width: 901px) 62vw, 120vw" alt="Testo beim Kreuzheben" fetchpriority="high" decoding="async">
+            sizes="(min-width: 901px) 56vw, 120vw" alt="Testo beim Kreuzheben" fetchpriority="high" decoding="async">
         </div>
-        <div class="layer layer-fx" style="--y:-45;--s:0.25" aria-hidden="true"></div>
+        <div class="layer hero-coins" aria-hidden="true">
+          <img src="assets/krypto/coins-1400.webp"
+            srcset="assets/krypto/coins-1400.webp 1400w, assets/krypto/coins-2400.webp 2400w"
+            sizes="140vw" alt="" decoding="async">
+        </div>
         <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-content container">
-          <p class="eyebrow hero-in">Bodybuilding · seit <span data-bind="startYear">2004</span></p>
-          <h1 class="hero-title hero-in">
-            <span data-bind="name">Testo</span>
-            <span class="outline" data-bind="title">Iron Journey</span>
+
+        <div class="hero-content wrap">
+          <p class="eyebrow in">Krypto · Trading · Coaching</p>
+          <h1 class="hero-title in">
+            <span>Testo-Investo</span>
+            <span class="gold-outline">Krypto</span>
           </h1>
-          <p class="hero-tagline hero-in" data-bind="tagline">Seit 22 Jahren trainiere ich. In der Zeit bin ich von 70 auf 115 Kilo gekommen, mit viel Training, Disziplin beim Essen und Geduld.</p>
-          <div class="hero-actions hero-in">
-            <a href="#story" class="btn btn-primary">Meine Story</a>
-            <a href="#progress" class="btn btn-ghost">Aktuelle Bilder</a>
+          <p class="hero-tagline in">
+            Ich bringe dich in die Krypto-Welt: mit Plan, Disziplin und Geduld – genau so,
+            wie ich in 22 Jahren Bodybuilding meinen Körper aufgebaut habe.
+          </p>
+          <div class="hero-actions in">
+            <a href="#programm" class="btn btn-gold">Das volle Programm</a>
+            <a href="#kontakt" class="btn btn-ghost">Kostenloses Erstgespräch</a>
           </div>
         </div>
         <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
       </div>
     </section>
 
-    <!-- Wird von script.js aus content.js neu gefüllt; steht hier vorab, damit es sofort sichtbar ist -->
-    <div class="stats container" id="stats">
-      <div class="stat"><strong>22</strong><span>Jahre am Eisen</span></div>
-      <div class="stat"><strong>45 kg</strong><span>aufgebaut (70 → 115 kg)</span></div>
-      <div class="stat"><strong>4.500+</strong><span>Trainingseinheiten</span></div>
-      <div class="stat"><strong>4</strong><span>Wettkämpfe</span></div>
-    </div>
-
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>2004 erstes Training</span><span>2008 Studiomeister</span><span>2015 NRW-Meisterschaft</span><span>2017 wieder Studiomeister</span><span>2018 noch einmal NRW</span><span>2026 von 133 auf 115 kg</span><span>Lieblingstraining Rücken</span><span>Cheatmeal Gulasch &amp; Rouladen</span>
-        <span>2004 erstes Training</span><span>2008 Studiomeister</span><span>2015 NRW-Meisterschaft</span><span>2017 wieder Studiomeister</span><span>2018 noch einmal NRW</span><span>2026 von 133 auf 115 kg</span><span>Lieblingstraining Rücken</span><span>Cheatmeal Gulasch &amp; Rouladen</span>
+    <!-- Laufband -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Bitcoin</span><span>Ethereum</span><span>Wallet</span><span>Börse</span><span>Trading</span><span>Disziplin</span><span>Geduld</span><span>Risikomanagement</span><span>Sparplan</span><span>Progressive Overload</span>
+        <span>Bitcoin</span><span>Ethereum</span><span>Wallet</span><span>Börse</span><span>Trading</span><span>Disziplin</span><span>Geduld</span><span>Risikomanagement</span><span>Sparplan</span><span>Progressive Overload</span>
       </div>
     </div>
 
-    <!-- SPOTLIGHT: aktuelle Topform -->
-    <section class="spotlight scene scene--spot" id="topform" data-scene></section>
-
-    <!-- ÜBER MICH -->
-    <section class="section container about" id="ueber-mich">
-      <div class="section-head reveal">
-        <p class="eyebrow">01 — Über mich</p>
-        <h2 id="aboutTitle"></h2>
-        <p class="section-lead" id="aboutLead"></p>
-      </div>
-      <div class="about-facts" id="aboutFacts"></div>
-      <div class="about-cards" id="aboutCards"></div>
-    </section>
-
-    <!-- Szene "story": Bildebenen aus content.js (scenes) -->
-    <section class="scene scene--chapter" data-chapter="story" data-scene aria-hidden="true"></section>
-
-    <!-- STORY / TIMELINE -->
-    <section class="section container" id="story">
-      <div class="section-head reveal">
-        <p class="eyebrow">02 — Story</p>
-        <h2>Meine Geschichte.</h2>
-        <p class="section-lead">Die wichtigsten Stationen aus 22 Jahren Training, von 70 bis 115 Kilo.</p>
-      </div>
-      <ol class="timeline" id="timeline"></ol>
-    </section>
-
-    <!-- Szene "buehne": Bildebenen aus content.js (scenes) -->
-    <section class="scene scene--chapter" data-chapter="buehne" data-scene aria-hidden="true"></section>
-
-    <!-- COMPETITIONS -->
-    <section class="section container" id="buehne">
-      <div class="section-head reveal">
-        <p class="eyebrow">03 — Bühne</p>
-        <h2>Meine Wettkämpfe.</h2>
-        <p class="section-lead">Vier Starts, davon zwei Studiomeisterschaften und zwei NRW-Meisterschaften.</p>
-      </div>
-      <ol class="comps" id="comps"></ol>
-    </section>
-
-    <!-- Szene "shooting": Bildebenen aus content.js (scenes) -->
-    <section class="scene scene--chapter" data-chapter="shooting" data-scene aria-hidden="true"></section>
-
-    <!-- SHOOTINGS -->
-    <section class="section container" id="shooting">
-      <div class="section-head reveal">
-        <p class="eyebrow">04 — Shooting</p>
-        <h2>Fotoshootings.</h2>
-        <p class="section-lead">Bilder aus meinen Shootings 2015 und 2017.</p>
-      </div>
-      <div id="shootings"></div>
-    </section>
-
-    <!-- BEFORE / AFTER -->
-    <section class="section container" id="transformation">
-      <div class="section-head reveal">
-        <p class="eyebrow">05 — Transformation</p>
-        <h2>Vorher. Nachher.</h2>
-        <p class="section-lead">Zieh den Regler hin und her: einmal 2006 im Vergleich zu 2017, einmal die Diät 2026.</p>
-      </div>
-      <div class="compares" id="compares"></div>
-    </section>
-
-    <!-- PROGRESS GALLERY -->
-    <section class="section container" id="progress">
-      <div class="section-head reveal">
-        <p class="eyebrow">06 — Progress</p>
-        <h2>Aktuelle Bilder.</h2>
-        <p class="section-lead">Hier lade ich regelmäßig neue Fotos hoch. Die neuesten stehen oben.</p>
-      </div>
-      <div class="filters reveal" id="filters" role="toolbar" aria-label="Galerie nach Jahr filtern"></div>
-      <div class="gallery" id="gallery"></div>
-      <div class="gallery-more">
-        <button type="button" class="btn btn-ghost" id="galleryMore" hidden></button>
+    <!-- ============ KONZEPT: Testo × Investo ============ -->
+    <section class="scene concept" id="konzept" data-scene style="--len: 380vh">
+      <div class="sticky">
+        <div class="concept-glow" aria-hidden="true"></div>
+        <div class="concept-words" aria-hidden="true">
+          <span class="cw cw-l">TESTO</span>
+          <span class="cw cw-x">×</span>
+          <span class="cw cw-r">INVESTO</span>
+        </div>
+        <div class="concept-bar">
+          <img src="assets/krypto/barbell-1000.webp"
+            srcset="assets/krypto/barbell-1000.webp 1000w, assets/krypto/barbell-2000.webp 2000w"
+            sizes="(min-width: 900px) 70vw, 110vw"
+            alt="Langhantel mit goldenen Bitcoin-Münzen als Gewichtsscheiben" loading="lazy" decoding="async">
+        </div>
+        <div class="concept-intro wrap">
+          <p class="eyebrow">01 — Konzept</p>
+          <h2>Gleiche Regeln.<br><span class="gold">Anderes Gewicht.</span></h2>
+          <p class="lead">„Testo" steht für den Sport, „Investo" fürs Investieren. Was im Gym funktioniert, funktioniert auch am Markt.</p>
+        </div>
+        <ol class="rules wrap">
+          <li class="rule" data-at="0.42">
+            <span class="rule-gym">Progressive Overload</span>
+            <span class="rule-arrow" aria-hidden="true">→</span>
+            <span class="rule-coin">Sparplan</span>
+            <p>Jede Woche ein bisschen mehr. Kleine, regelmäßige Käufe statt All-in nach Bauchgefühl.</p>
+          </li>
+          <li class="rule" data-at="0.54">
+            <span class="rule-gym">Saubere Technik</span>
+            <span class="rule-arrow" aria-hidden="true">→</span>
+            <span class="rule-coin">Sicherheit</span>
+            <p>Form vor Gewicht. Erst Wallet, Seed-Phrase und 2FA sauber einrichten, dann investieren.</p>
+          </li>
+          <li class="rule" data-at="0.66">
+            <span class="rule-gym">Ernährungsplan</span>
+            <span class="rule-arrow" aria-hidden="true">→</span>
+            <span class="rule-coin">Risikomanagement</span>
+            <p>Ohne Plan kein Fortschritt. Feste Aufteilung, Stop-Loss und nur Geld, das du entbehren kannst.</p>
+          </li>
+          <li class="rule" data-at="0.78">
+            <span class="rule-gym">Regeneration</span>
+            <span class="rule-arrow" aria-hidden="true">→</span>
+            <span class="rule-coin">Geduld</span>
+            <p>Muskeln wachsen in der Pause. Ein Portfolio auch – nicht bei jedem Ausschlag panisch verkaufen.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- STRENGTH -->
-    <section class="section container" id="kraft">
-      <div class="section-head reveal">
-        <p class="eyebrow">07 — Zahlen</p>
-        <h2>Zahlen.</h2>
-        <p class="section-lead">Mein Körpergewicht damals und heute und wie die Diät 2026 gelaufen ist.</p>
+    <!-- ============ PROGRAMM ============ -->
+    <section class="section wrap" id="programm">
+      <div class="head reveal">
+        <p class="eyebrow">02 — Das volle Programm</p>
+        <h2>Alles, was du für den<br><span class="gold">Krypto-Einstieg</span> brauchst.</h2>
+        <p class="lead">Von der ersten Frage bis zur eigenen Strategie. Ich begleite dich Schritt für Schritt – persönlich, verständlich und ohne Fachchinesisch.</p>
       </div>
-      <div class="lifts" id="lifts"></div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/krypto/gym-1200.webp" alt="Dunkles Gym mit goldenem Kurs-Chart an der Wand" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-num">01</span>
+            <h3>Krypto-Grundlagen</h3>
+            <p>Was ist Bitcoin, was eine Blockchain, was sind Altcoins und Stablecoins? Ich erkläre dir die Basics so, dass du sie wirklich verstehst – inklusive der Risiken.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/krypto/wallet-700.webp" srcset="assets/krypto/wallet-700.webp 700w, assets/krypto/wallet-1300.webp 1300w" sizes="(min-width: 900px) 33vw, 100vw" alt="Hardware-Wallet auf einer Hantelbank neben einer Kurzhantel" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-num">02</span>
+            <h3>Wallet einrichten</h3>
+            <p>Hot oder Cold Wallet? Wir richten deine Wallet gemeinsam ein und sorgen dafür, dass deine Seed-Phrase sicher verwahrt ist. Deine Coins, deine Schlüssel.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/krypto/exchange-700.webp" srcset="assets/krypto/exchange-700.webp 700w, assets/krypto/exchange-1300.webp 1300w" sizes="(min-width: 900px) 33vw, 100vw" alt="Hand mit Kreide hält ein Smartphone mit Krypto-Börsen-App" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-num">03</span>
+            <h3>Börse einrichten</h3>
+            <p>Account anlegen, Verifizierung, Zwei-Faktor-Schutz, erste Einzahlung. Ich zeige dir, worauf du bei der Auswahl einer seriösen, regulierten Börse achten solltest.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/krypto/trading-700.webp" srcset="assets/krypto/trading-700.webp 700w, assets/krypto/trading-1300.webp 1300w" sizes="(min-width: 900px) 33vw, 100vw" alt="Trading-Arbeitsplatz mit drei Monitoren und Kurzhanteln auf dem Tisch" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-num">04</span>
+            <h3>Trading lernen</h3>
+            <p>Charts lesen, Trends erkennen, Einstiege planen, Stop-Loss setzen. Und das Wichtigste: die Psychologie – damit Gier und Angst nicht für dich entscheiden.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/krypto/coaching-700.webp" srcset="assets/krypto/coaching-700.webp 700w, assets/krypto/coaching-1300.webp 1300w" sizes="(min-width: 900px) 33vw, 100vw" alt="Coach zeigt einem jungen Mann ein Portfolio auf dem Laptop" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-num">05</span>
+            <h3>Entscheidungen treffen</h3>
+            <p>Im 1:1-Coaching gehen wir deine Ideen gemeinsam durch: Welche Projekte, welche Aufteilung, welcher Zeithorizont? Du lernst, Entscheidungen selbst fundiert zu treffen.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="card-media"><img src="assets/krypto/vault-700.webp" srcset="assets/krypto/vault-700.webp 700w, assets/krypto/vault-1300.webp 1300w" sizes="(min-width: 900px) 33vw, 100vw" alt="Geöffnete Tresortür mit Bitcoin-Münze und Kettlebell" loading="lazy" decoding="async"></div>
+          <div class="card-body">
+            <span class="card-num">06</span>
+            <h3>Sicherheit &amp; Steuern</h3>
+            <p>Phishing, Betrugsmaschen, Backups – und ein Überblick über die Haltefrist und Dokumentation, damit du beim Finanzamt nicht ins Schwitzen kommst.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section container contact reveal" id="kontakt">
-      <p class="eyebrow">08 — Kontakt</p>
-      <h2>Kontakt.</h2>
-      <p class="section-lead">Du hast Fragen oder willst etwas mit mir machen? Schreib mir einfach.</p>
-      <div class="contact-links" id="contactLinks"></div>
+    <!-- ============ TRAININGSPLAN: horizontaler Scroll ============ -->
+    <section class="scene plan" id="trainingsplan" data-scene data-horizontal>
+      <div class="sticky">
+        <div class="plan-head wrap">
+          <p class="eyebrow">03 — Dein Trainingsplan</p>
+          <h2>Sechs Sätze bis zum<br><span class="gold">eigenen Portfolio.</span></h2>
+        </div>
+
+        <div class="plan-load" aria-hidden="true">
+          <i class="bar"></i>
+          <span class="plates plates-l"><b data-at="0.08"></b><b data-at="0.25"></b><b data-at="0.42"></b><b data-at="0.58"></b><b data-at="0.75"></b><b data-at="0.92"></b></span>
+          <span class="plates plates-r"><b data-at="0.08"></b><b data-at="0.25"></b><b data-at="0.42"></b><b data-at="0.58"></b><b data-at="0.75"></b><b data-at="0.92"></b></span>
+          <em class="plan-kg"><span id="planKg">0</span> % geladen</em>
+        </div>
+
+        <div class="track" id="planTrack">
+          <article class="step">
+            <span class="step-num">Satz 01</span>
+            <h3>Warm-up: Basics</h3>
+            <p>Wie funktioniert Krypto, welche Chancen und welche Risiken gibt es? Ohne Aufwärmen kein schweres Gewicht.</p>
+            <ul><li>Bitcoin &amp; Blockchain</li><li>Altcoins &amp; Stablecoins</li><li>Volatilität verstehen</li></ul>
+          </article>
+          <article class="step">
+            <span class="step-num">Satz 02</span>
+            <h3>Wallet einrichten</h3>
+            <p>Deine eigene Wallet – sicher eingerichtet, Seed-Phrase offline gesichert, Test-Transaktion gemacht.</p>
+            <ul><li>Hot vs. Cold Wallet</li><li>Seed-Phrase richtig sichern</li><li>Erste Test-Überweisung</li></ul>
+          </article>
+          <article class="step">
+            <span class="step-num">Satz 03</span>
+            <h3>Börse einrichten</h3>
+            <p>Account bei einer seriösen Börse, Verifizierung, Zwei-Faktor-Schutz und die erste Einzahlung.</p>
+            <ul><li>Auswahlkriterien &amp; Regulierung</li><li>KYC &amp; 2FA</li><li>Gebühren verstehen</li></ul>
+          </article>
+          <article class="step">
+            <span class="step-num">Satz 04</span>
+            <h3>Erster Kauf &amp; Sparplan</h3>
+            <p>Klein anfangen, regelmäßig steigern. Wir setzen deinen ersten Kauf und einen passenden Sparplan auf.</p>
+            <ul><li>Market- vs. Limit-Order</li><li>Sparplan (Cost-Average)</li><li>Coins in die eigene Wallet</li></ul>
+          </article>
+          <article class="step">
+            <span class="step-num">Satz 05</span>
+            <h3>Strategie &amp; Risiko</h3>
+            <p>Dein Plan für die nächsten Monate und Jahre: Aufteilung, Ziele, Regeln für Gewinne und Verluste.</p>
+            <ul><li>Portfolio-Aufteilung</li><li>Gewinnmitnahmen planen</li><li>Steuern &amp; Haltefrist</li></ul>
+          </article>
+          <article class="step">
+            <span class="step-num">Satz 06</span>
+            <h3>Trading-Skills</h3>
+            <p>Für alle, die mehr wollen: Chartanalyse, Einstiege, Stop-Loss und die mentale Stärke dahinter.</p>
+            <ul><li>Chartanalyse &amp; Trends</li><li>Positionsgröße &amp; Stop-Loss</li><li>Trading-Psychologie</li></ul>
+          </article>
+          <div class="step step-end">
+            <p class="eyebrow">Plan steht?</p>
+            <h3>Dann lass uns anfangen.</h3>
+            <a href="#kontakt" class="btn btn-gold">Erstgespräch sichern</a>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- ============ ÜBER MICH: echte Fotos als Ebenen ============ -->
+    <section class="scene about" id="ueber-mich" data-scene style="--len: 260vh">
+      <div class="sticky">
+        <div class="layer about-bg">
+          <img src="assets/layers/locker-1200.webp" srcset="assets/layers/locker-1200.webp 1200w, assets/layers/locker-2400.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="about-num" aria-hidden="true"><span id="aboutNum">0</span></div>
+        <div class="layer about-person">
+          <img src="assets/layers/cut-topform-900.webp" srcset="assets/layers/cut-topform-900.webp 397w, assets/layers/cut-topform-1800.webp 794w" sizes="(min-width: 901px) 32vw, 70vw" alt="Testo in Topform 2026" loading="lazy" decoding="async">
+        </div>
+        <div class="layer about-coins" aria-hidden="true">
+          <img src="assets/krypto/coins-1400.webp" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="about-shade" aria-hidden="true"></div>
+        <div class="about-text wrap">
+          <p class="eyebrow">04 — Über mich</p>
+          <h2>Ich bin Testo.<br><span class="gold">22 Jahre Disziplin.</span></h2>
+          <p>Seit 2004 stehe ich im Gym. Von 70 auf 115 Kilo, zweimal Studiomeister, zweimal auf der NRW-Bühne. Das hat mir eins beigebracht: Ergebnisse kommen nicht über Nacht, sondern durch einen Plan, den man durchzieht.</p>
+          <p>Genau diese Haltung bringe ich in die Krypto-Welt. Kein Hype, keine Lambo-Versprechen – sondern Wissen, Struktur und jemand, der dich an die Hand nimmt.</p>
+          <a href="iron-journey.html" class="btn btn-ghost">Meine Iron Journey ansehen →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats wrap">
+      <div class="stat reveal"><strong data-count="22">22</strong><span>Jahre am Eisen</span></div>
+      <div class="stat reveal"><strong><span data-count="45">45</span> kg</strong><span>Muskeln aufgebaut</span></div>
+      <div class="stat reveal"><strong data-count="4">4</strong><span>Wettkämpfe</span></div>
+      <div class="stat reveal"><strong><span data-count="2">2</span>×</strong><span>Studiomeister</span></div>
+    </div>
+
+    <!-- ============ PAKETE ============ -->
+    <section class="section wrap" id="pakete">
+      <div class="head reveal">
+        <p class="eyebrow">05 — Pakete</p>
+        <h2>Wähle dein<br><span class="gold">Trainingslevel.</span></h2>
+        <p class="lead">Jedes Paket startet mit einem kostenlosen Erstgespräch. Dort klären wir, wo du stehst und was du brauchst.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier reveal">
+          <p class="tier-level">Level 1</p>
+          <h3>Warm-up</h3>
+          <p class="tier-desc">Für absolute Einsteiger, die sicher starten wollen.</p>
+          <ul>
+            <li>Krypto-Grundlagen verständlich erklärt</li>
+            <li>Wallet gemeinsam einrichten</li>
+            <li>Börsen-Account mit 2FA aufsetzen</li>
+            <li>Erster Kauf – Schritt für Schritt</li>
+          </ul>
+          <p class="tier-price">Preis auf Anfrage</p>
+          <a href="#kontakt" class="btn btn-ghost" data-paket="Warm-up">Anfragen</a>
+        </article>
+        <article class="tier tier-hot reveal">
+          <span class="tier-badge">Beliebt</span>
+          <p class="tier-level">Level 2</p>
+          <h3>Aufbau</h3>
+          <p class="tier-desc">Für alle, die eine eigene Strategie wollen.</p>
+          <ul>
+            <li>Alles aus „Warm-up"</li>
+            <li>Mehrere 1:1-Coaching-Sessions</li>
+            <li>Portfolio-Aufteilung &amp; Sparplan</li>
+            <li>Risikomanagement &amp; Steuer-Basics</li>
+          </ul>
+          <p class="tier-price">Preis auf Anfrage</p>
+          <a href="#kontakt" class="btn btn-gold" data-paket="Aufbau">Anfragen</a>
+        </article>
+        <article class="tier reveal">
+          <p class="tier-level">Level 3</p>
+          <h3>Champion</h3>
+          <p class="tier-desc">Das volle Programm inklusive Trading.</p>
+          <ul>
+            <li>Alles aus „Aufbau"</li>
+            <li>Trading-Coaching: Charts &amp; Setups</li>
+            <li>Gemeinsame Trade-Reviews</li>
+            <li>Laufende Begleitung &amp; Check-ins</li>
+          </ul>
+          <p class="tier-price">Preis auf Anfrage</p>
+          <a href="#kontakt" class="btn btn-ghost" data-paket="Champion">Anfragen</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ GIPFEL: Himmel + Goldberg + Silhouette ============ -->
+    <section class="scene summit" data-scene style="--len: 260vh" aria-label="Dein Gipfel">
+      <div class="sticky">
+        <div class="layer summit-sky">
+          <img src="assets/krypto/sky-1200.webp" srcset="assets/krypto/sky-1200.webp 1200w, assets/krypto/sky-2400.webp 2400w" sizes="120vw" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="summit-sun" aria-hidden="true"></div>
+        <div class="summit-text wrap">
+          <p class="eyebrow">Dein Ziel</p>
+          <h2>Kein Gipfel wird<br><span class="gold">an einem Tag bestiegen.</span></h2>
+        </div>
+        <div class="layer summit-rig" aria-hidden="true">
+          <div class="rig">
+            <img class="rig-mountain" src="assets/krypto/mountain-1400.webp" srcset="assets/krypto/mountain-1400.webp 1400w, assets/krypto/mountain-2400.webp 2400w" sizes="120vw" alt="" loading="lazy" decoding="async">
+            <img class="rig-person" src="assets/krypto/summit-500.webp" srcset="assets/krypto/summit-500.webp 500w, assets/krypto/summit-1000.webp 1000w" sizes="14vw" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="layer summit-coins" aria-hidden="true">
+          <img src="assets/krypto/coins-1400.webp" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="summit-cta">
+          <a href="#kontakt" class="btn btn-gold">Jetzt den ersten Satz machen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section wrap faq" id="faq">
+      <div class="head reveal">
+        <p class="eyebrow">06 — FAQ</p>
+        <h2>Häufige Fragen.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="reveal">
+          <summary>Brauche ich viel Geld, um anzufangen?</summary>
+          <p>Nein. Du kannst mit kleinen Beträgen starten – viele Börsen erlauben Käufe ab wenigen Euro. Wichtiger als die Summe ist, dass du verstehst, was du tust, und nur Geld investierst, dessen Verlust du verkraften kannst.</p>
+        </details>
+        <details class="reveal">
+          <summary>Ist das eine Anlageberatung?</summary>
+          <p>Nein. Ich vermittle Wissen, zeige dir Werkzeuge und begleite dich bei der Umsetzung. Konkrete Kauf- oder Verkaufsempfehlungen gebe ich nicht – die Entscheidung triffst immer du selbst. Genau das sollst du bei mir lernen.</p>
+        </details>
+        <details class="reveal">
+          <summary>Welche Börse und welche Wallet empfiehlst du?</summary>
+          <p>Das hängt von deinen Zielen ab. Ich zeige dir die Kriterien, auf die es ankommt – Regulierung, Sicherheit, Gebühren, Bedienung – und wir richten gemeinsam ein, was zu dir passt.</p>
+        </details>
+        <details class="reveal">
+          <summary>Muss ich mich mit Technik auskennen?</summary>
+          <p>Überhaupt nicht. Wenn du ein Smartphone bedienen kannst, schaffst du das. Wir gehen jeden Schritt gemeinsam – im Zweifel auch zweimal.</p>
+        </details>
+        <details class="reveal">
+          <summary>Läuft das Coaching online oder persönlich?</summary>
+          <p>Beides ist möglich. Die meisten Sessions laufen per Videocall mit Bildschirmfreigabe, so kann ich dir alles direkt zeigen.</p>
+        </details>
+        <details class="reveal">
+          <summary>Was ist mit Steuern?</summary>
+          <p>In Deutschland gelten für private Krypto-Verkäufe besondere Regeln, unter anderem eine Haltefrist von einem Jahr. Ich gebe dir einen Überblick und zeige, wie du deine Transaktionen sauber dokumentierst. Für deine individuelle Situation solltest du eine Steuerberatung hinzuziehen.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="section wrap contact" id="kontakt">
+      <div class="contact-grid">
+        <div class="head reveal">
+          <p class="eyebrow">07 — Kontakt</p>
+          <h2>Bereit für<br><span class="gold">deinen ersten Satz?</span></h2>
+          <p class="lead">Schreib mir, wo du gerade stehst und was du erreichen willst. Das Erstgespräch ist kostenlos und unverbindlich.</p>
+          <a class="contact-mail" href="mailto:testo-investo@protonmail.com">testo-investo@protonmail.com</a>
+        </div>
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <label>Dein Name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>Paket
+            <select name="paket" id="paketSelect">
+              <option>Weiß ich noch nicht</option>
+              <option>Warm-up</option>
+              <option>Aufbau</option>
+              <option>Champion</option>
+            </select>
+          </label>
+          <label>Deine Nachricht
+            <textarea name="message" rows="5" required placeholder="z. B. Ich habe noch nie Krypto gekauft und möchte sicher starten …"></textarea>
+          </label>
+          <button type="submit" class="btn btn-gold">Nachricht im E-Mail-Programm öffnen</button>
+          <p class="form-note">Es werden keine Daten über diese Seite gespeichert – dein E-Mail-Programm öffnet sich mit der fertigen Nachricht.</p>
+        </form>
+      </div>
+    </section>
+
+    <aside class="risk wrap" aria-label="Risikohinweis">
+      <strong>Risikohinweis:</strong> Kryptowerte sind hochspekulativ und starken Kursschwankungen ausgesetzt – bis hin zum Totalverlust.
+      Die Inhalte dieser Seite und meines Coachings dienen der Bildung und Information und stellen keine Anlage-, Steuer- oder Rechtsberatung
+      und keine Kauf- oder Verkaufsempfehlung dar. Investiere nur Geld, dessen Verlust du verkraften kannst.
+    </aside>
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <span class="logo">TESTO<span>.</span></span>
-      <p>&copy; <span id="year"></span> Testo · Iron Journey</p>
+    <div class="wrap footer-inner">
+      <span class="logo"><span class="logo-coin" aria-hidden="true">₿</span><span>TESTO<b>-</b>INVESTO</span></span>
+      <p>&copy; <span id="year"></span> Testo-Investo Krypto</p>
       <nav class="footer-links">
+        <a href="iron-journey.html">Iron Journey</a>
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
         <a href="#top">Nach oben ↑</a>
@@ -214,17 +466,6 @@
     </div>
   </footer>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Bildansicht">
-    <button class="lb-close" id="lbClose" aria-label="Schließen">✕</button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Vorheriges Bild">‹</button>
-    <figure>
-      <div class="lb-media" id="lbMedia"></div>
-      <figcaption id="lbCaption"></figcaption>
-    </figure>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="Nächstes Bild">›</button>
-  </dialog>
-
-  <script src="content.js?v=20261216j"></script>
-  <script src="script.js?v=20261216j"></script>
+  <script src="krypto.js?v=20261216a"></script>
 </body>
 </html>

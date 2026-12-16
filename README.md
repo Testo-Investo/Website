@@ -1,4 +1,37 @@
-# Testo · Iron Journey
+# Testo-Investo Krypto + Testo · Iron Journey
+
+Zwei Seiten in einem Repository, statisches HTML/CSS/JS ohne Build-Prozess:
+
+| Seite | Dateien | Inhalt |
+| --- | --- | --- |
+| **Startseite – Testo-Investo Krypto** | `index.html`, `krypto.css`, `krypto.js`, Bilder in `assets/krypto/` | Krypto-Coaching: Einstieg, Wallet, Börse, Trading, Pakete, FAQ, Kontakt |
+| **Iron Journey** | `iron-journey.html`, `styles.css`, `script.js`, `content.js` | Bodybuilding-Story, Wettkämpfe, Shootings, Progress-Galerie |
+
+## Testo-Investo Krypto – Scroll-Szenen
+
+Jede Szene ist ein angepinnter Abschnitt (`[data-scene]`). `krypto.js` setzt beim Scrollen
+die CSS-Variable `--p` (0 → 1); `krypto.css` berechnet daraus alle Bewegungen der Bildebenen.
+Elemente mit `data-at="0.4"` werden eingeblendet, sobald die Szene 40 % erreicht hat.
+
+| Szene | Ebenen |
+| --- | --- |
+| Hero | Video `assets/video/krypto-hero-*.mp4` (Happy Wan, läuft einmal und bleibt auf dem Chart-Hoch stehen) · Wort „INVESTO“ · echtes Foto `cut-deadlift` · fliegende Coins `coins-*.webp` |
+| Konzept „Testo × Investo“ | Wörter fahren zusammen · Langhantel mit Bitcoin-Scheiben `barbell-*.webp` wird angehoben · 4 Regel-Karten |
+| Trainingsplan | Horizontaler Scroll durch 6 „Sätze“, die Hantel lädt dabei Scheiben |
+| Über mich | Echtes Umkleide-Foto `locker` · echtes Foto `cut-topform` · Zähler 0 → 22 · Coins |
+| Gipfel | Himmel `sky` · Goldberg `mountain` steigt auf · Silhouette `summit` erscheint auf der Spitze · Coins |
+
+KI-Bilder (Nano Banana 3, freigestellte Ebenen mit transparentem Hintergrund) liegen in
+`assets/krypto/`. Personen-Ebenen der Startseite sind **echte, freigestellte Fotos** aus `assets/layers/`.
+Wer „Bewegung reduzieren“ eingestellt hat, bekommt alles statisch und kein Video.
+
+**Vor dem Launch prüfen:** Preise der Pakete stehen auf „Preis auf Anfrage“. Der Risikohinweis
+auf der Startseite und im Impressum ist eine Vorlage und keine Rechtsberatung – Coaching rund um
+Geldanlage kann je nach Ausgestaltung erlaubnispflichtig sein, das bitte einmal fachlich prüfen lassen.
+
+---
+
+# Iron Journey (`iron-journey.html`)
 
 Persönliche Bodybuilding-Seite: Story als Zeitstrahl, Vorher/Nachher-Regler,
 Progress-Galerie mit Jahresfilter und Lightbox, Bestleistungen.
@@ -91,7 +124,7 @@ Beim Umzug von `testo-investo.github.io/Website/` auf eine eigene Domain anpasse
 python3 -m http.server 8000
 ```
 
-Danach `http://localhost:8000` öffnen.
+Danach `http://localhost:8000` (Krypto) bzw. `http://localhost:8000/iron-journey.html` öffnen.
 
 ## Hosting mit GitHub Pages
 
