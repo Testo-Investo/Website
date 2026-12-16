@@ -227,7 +227,7 @@ h2 {
 /* ---------- Hero ---------- */
 /* Aufbau und Scroll-Bewegung siehe "Scroll-Szenen" weiter unten */
 .hero {
-  height: 200svh;
+  height: 150svh;
 }
 
 .hero .scene-sticky {
@@ -1698,7 +1698,7 @@ h2 {
   line-height: 0.85;
   letter-spacing: 0.02em;
   transform: translate3d(0, calc(var(--p) * -22vh * var(--amp)), 0) scale(calc(1 + var(--p) * 0.35 * var(--amp)));
-  opacity: calc(1 - var(--p) * 0.9);
+  opacity: calc(1 - var(--p) * 0.6);
 }
 
 .hero-word span {
@@ -1746,14 +1746,14 @@ h2 {
   position: absolute;
   inset: 0;
   background: var(--bg);
-  opacity: calc(var(--p) * 0.85);
+  opacity: calc(var(--p) * 0.45);
 }
 
 .hero-content {
   position: relative;
   z-index: 5;
   transform: translate3d(0, calc(var(--p) * -16vh * var(--amp)), 0);
-  opacity: calc(1 - var(--p) * 1.8);
+  opacity: calc(1 - var(--p) * 1.25);
 }
 
 .scroll-cue {
@@ -2015,7 +2015,7 @@ h2 {
   }
 
   .hero {
-    height: 135svh;
+    height: 120svh;
   }
 
   .hero-word span,

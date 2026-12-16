@@ -17,12 +17,13 @@ const placeholder = (label = "Foto folgt") => `
     <span>${escapeHtml(label)}</span>
   </div>`;
 
-// Kleine Vorschau-Version eines Fotos (wird mit tools/make_thumbs.py erzeugt): foto.jpg -> foto.thumb.webp
-const thumbOf = (src) => src.replace(/\.(jpe?g|png|webp)$/i, ".thumb.webp");
+// Verkleinerte Versionen eines Fotos (werden mit tools/make_thumbs.py erzeugt):
+// thumb: foto.jpg -> foto.thumb.webp (900 px), large: foto.jpg -> foto.large.webp (1600 px)
+const thumbOf = (src, kind = "thumb") => src.replace(/\.(jpe?g|png|webp)$/i, `.${kind}.webp`);
 
 // <img>-Tag; mit thumb=true wird die Vorschau geladen und bei Fehlen automatisch das Original
 const img = (src, alt, { eager = false, focus = "", thumb = false } = {}) => {
-  const file = thumb ? thumbOf(src) : src;
+  const file = thumb ? thumbOf(src, thumb === "large" ? "large" : "thumb") : src;
   const fallback = thumb ? ` onerror="this.onerror=null;this.src='${escapeHtml(src)}'"` : "";
   return `<img src="${escapeHtml(file)}" alt="${escapeHtml(alt)}" ${eager ? "" : 'loading="lazy"'} decoding="async"${focus ? ` style="object-position:${escapeHtml(focus)}"` : ""}${fallback}>`;
 };
@@ -243,8 +244,8 @@ comparesEl.innerHTML = site.comparisons
     <figure class="compare-block reveal">
       ${c.title ? `<figcaption class="compare-title">${escapeHtml(c.title)}</figcaption>` : ""}
       <div class="compare${c.portrait ? " compare--portrait" : ""}">
-        <div class="compare-layer compare-after">${media(c.after.src, `Nachher ${c.after.label}`, "Nachher-Foto")}<span class="compare-label">${escapeHtml(c.after.label)}</span></div>
-        <div class="compare-layer compare-before">${media(c.before.src, `Vorher ${c.before.label}`, "Vorher-Foto")}<span class="compare-label">${escapeHtml(c.before.label)}</span></div>
+        <div class="compare-layer compare-after">${media(c.after.src, `Nachher ${c.after.label}`, "Nachher-Foto", false, "", "large")}<span class="compare-label">${escapeHtml(c.after.label)}</span></div>
+        <div class="compare-layer compare-before">${media(c.before.src, `Vorher ${c.before.label}`, "Vorher-Foto", false, "", "large")}<span class="compare-label">${escapeHtml(c.before.label)}</span></div>
         <div class="compare-handle" aria-hidden="true"><span>⟷</span></div>
         <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Vergleich ${escapeHtml(c.title || "")} verschieben">
       </div>
