@@ -30,6 +30,11 @@ Dann `http://localhost:8000` öffnen.
 Alle Animationen laufen ohne Bibliotheken in `script.js` und werden bei
 „Bewegung reduzieren“ (prefers-reduced-motion) abgeschaltet.
 
+## Schriften
+
+Cormorant Garamond und Manrope liegen lokal in `assets/fonts/` (variable WOFF2, Zeichensatz Latin).
+Es wird nichts von Google Fonts nachgeladen, damit beim Besuch keine Daten an Google gehen.
+
 ## Medien
 
 Alle Bilder in `assets/images/` wurden mit **Nano Banana 3** (Higgsfield)
