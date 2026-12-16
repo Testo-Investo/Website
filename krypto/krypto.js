@@ -166,6 +166,7 @@
   const video = document.getElementById("heroVideo");
   if (video && !reduceMotion && !saveData) {
     const src = window.innerWidth > 900 ? video.dataset.srcLg : video.dataset.srcSm;
+    video.addEventListener("playing", () => video.classList.add("ready"), { once: true });
     video.src = src;
     video.preload = "auto";
     // Video läuft einmal durch und bleibt am Ende auf dem Chart-Hoch stehen

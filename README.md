@@ -24,7 +24,7 @@ Elemente mit `data-at="0.4"` werden eingeblendet, sobald die Szene 40 % erreicht
 | Konzept „Testo × Investo“ | Wörter fahren zusammen · Langhantel mit Bitcoin-Scheiben `barbell-*.webp` wird angehoben · 4 Regel-Karten |
 | Trainingsplan | Horizontaler Scroll durch 6 „Sätze“, die Hantel lädt dabei Scheiben |
 | Über mich | Echtes Umkleide-Foto `locker` · echtes Foto `cut-topform` · Zähler 0 → 22 · Coins |
-| Gipfel | Himmel `sky` · Goldberg `mountain` steigt auf · Silhouette `summit` erscheint auf der Spitze · Coins |
+| Gipfel | Himmel `sky` · Goldberg `mountain` steigt auf · dein echtes Foto `summit-testo` (freigestellt) erscheint auf der Spitze · Coins |
 
 KI-Bilder (Nano Banana 3, freigestellte Ebenen mit transparentem Hintergrund) liegen in
 `assets/krypto/`. Personen-Ebenen der Startseite sind **echte, freigestellte Fotos** aus `assets/layers/`.
