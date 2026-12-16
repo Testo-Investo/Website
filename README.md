@@ -60,6 +60,13 @@ beim Scrollen unterschiedlich schnell bewegen (Parallax):
 - Texte der Szenen stehen in `content.js` unter `scenes` bzw. `spotlight.layers`.
 - Wer „Bewegung reduzieren“ eingestellt hat, bekommt alles statisch und kein Video.
 
+## Änderungen sofort sichtbar machen (Cache)
+
+Browser – vor allem auf dem Handy – merken sich `styles.css`, `script.js` und
+`content.js`. Damit Änderungen sofort ankommen, hängt in den HTML-Dateien eine
+Versionsnummer dran (`styles.css?v=20261216b`). Nach Änderungen an diesen
+Dateien die Nummer in **allen** HTML-Dateien erhöhen (z. B. `…c`).
+
 ## Impressum & Datenschutz
 
 `impressum.html` und `datenschutz.html` sind **Vorlagen**: Alle Angaben in
