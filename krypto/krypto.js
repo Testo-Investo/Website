@@ -39,7 +39,6 @@
   }));
   const progressBar = document.getElementById("progressBar");
   const planKg = document.getElementById("planKg");
-  const aboutNum = document.getElementById("aboutNum");
   const parallaxImgs = [...document.querySelectorAll(".card-media img")];
 
   // Ruhezustände, falls keine Animation gewünscht ist
@@ -53,7 +52,6 @@
       s.el.style.setProperty("--p", p);
       s.steps.forEach((x) => x.classList.add("on"));
     });
-    if (aboutNum) aboutNum.textContent = "22";
     if (planKg) planKg.textContent = "100";
   }
 
@@ -96,9 +94,6 @@
       if (s.track) {
         s.track.style.transform = `translate3d(${(-p * s.trackShift).toFixed(1)}px,0,0)`;
         if (planKg) planKg.textContent = Math.round(p * 100);
-      }
-      if (aboutNum && s.el.classList.contains("about")) {
-        aboutNum.textContent = Math.round(clamp(p * 1.6) * 22);
       }
     }
 
