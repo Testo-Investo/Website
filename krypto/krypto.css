@@ -495,8 +495,10 @@ h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
 .layer .rig-person {
   position: absolute; left: 51%; bottom: 95%; width: 12%; height: auto;
   translate: -50% 0;
-  transform-origin: 50% 100%;
-  transform: translateY(calc((1 - clamp(0, calc((var(--p) - 0.45) * 3), 1)) * 40%)) scale(clamp(0.001, calc((var(--p) - 0.45) * 3), 1));
+  /* kein scale(): Safari würde das Foto in der kleinen Startgröße rastern und unscharf hochziehen */
+  --in: clamp(0, calc((var(--p) - 0.42) * 3.2), 1);
+  transform: translateY(calc((1 - var(--in)) * 22%));
+  opacity: var(--in);
 }
 .summit-coins { z-index: 4; display: grid; place-items: center; }
 .summit-coins img {
