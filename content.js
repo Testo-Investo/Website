@@ -37,6 +37,40 @@ window.SITE = {
     text: "Januar 2026: Diätstart mit 133 Kilo. Acht Monate später: 115 Kilo, trocken wie Knäckebrot und breiter als die Kabinentür. 22 Jahre Eisen – und es wird immer noch besser.",
     caption: "Topform – 115 kg",
     focus: "50% 20%",
+    // Bildebenen für die Scroll-Animation (Hintergrund ohne Person + freigestellte Person)
+    layers: {
+      bg: "assets/layers/locker",
+      person: "assets/layers/cut-topform",
+      countFrom: 133, // Zahl läuft beim Scrollen von hier auf "value" herunter
+    },
+  },
+
+  // Scroll-Szenen zwischen den Abschnitten: Hintergrund-Ebene, freigestellte Person,
+  // großes Wort dahinter und kurzer Text. Bilder liegen in assets/layers/
+  // (Dateinamen ohne "-1200.webp"/"-2400.webp" bzw. "-900.webp"/"-1800.webp").
+  scenes: {
+    story: {
+      bg: "assets/layers/rings",
+      person: "assets/layers/cut-rings",
+      word: "Grind",
+      eyebrow: "2015 · Comeback",
+      title: "Aufhören war nie eine Option.",
+      mono: true,
+    },
+    buehne: {
+      bg: "assets/layers/stage",
+      person: "assets/layers/cut-stage",
+      word: "Stage",
+      eyebrow: "2018 · NRW-Meisterschaft",
+      title: "Drei Minuten. Monate Arbeit.",
+    },
+    shooting: {
+      bg: "assets/layers/cable",
+      person: "assets/layers/cut-cable",
+      word: "Shape",
+      eyebrow: "2017 · Fotoshooting",
+      title: "Jeder Schatten hat Jahre gekostet.",
+    },
   },
 
   // Über mich: Steckbrief-Kacheln und Detailkarten

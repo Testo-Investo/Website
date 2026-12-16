@@ -34,19 +34,53 @@ const media = (src, alt, label, eager = false, focus = "", thumb = false) =>
 document.querySelectorAll("[data-bind]").forEach((el) => {
   el.textContent = site.profile[el.dataset.bind] ?? "";
 });
-// Titelbild steht für schnelles Laden schon in index.html; nur ersetzen, falls dort keins ist
-const heroMedia = document.getElementById("heroMedia");
-if (!heroMedia.querySelector("img")) heroMedia.innerHTML = media(site.profile.heroImage, `${site.profile.name} – Hero`, "", true);
+
+/* ---------- Bildebenen (Hintergrund ohne Person + freigestellte Person) ---------- */
+// "base" ohne Endung: Hintergrund gibt es als -1200/-2400.webp, Person als -900/-1800.webp
+const bgLayer = (base, y = -8, s = 0.12) => `
+  <div class="layer layer-bg" style="--y:${y};--s:${s}">
+    <img src="${escapeHtml(base)}-1200.webp" srcset="${escapeHtml(base)}-1200.webp 1200w, ${escapeHtml(base)}-2400.webp 2400w"
+      sizes="100vw" alt="" loading="lazy" decoding="async">
+  </div>`;
+const personLayer = (base, alt, y = 10, s = 0.08) => `
+  <div class="layer layer-person" style="--y:${y};--s:${s}">
+    <img src="${escapeHtml(base)}-900.webp" srcset="${escapeHtml(base)}-900.webp 900w, ${escapeHtml(base)}-1800.webp 1800w"
+      sizes="(min-width: 901px) 50vw, 100vw" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
+  </div>`;
+const fxLayer = (y = -40) => `<div class="layer layer-fx" style="--y:${y};--s:0.2" aria-hidden="true"></div>`;
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- Spotlight ---------- */
 const spotEl = document.getElementById("topform");
 const sp = site.spotlight;
-if (sp && sp.src) {
+if (sp && sp.src && sp.layers) {
+  // Szene: Umkleide-Hintergrund, Person davor, riesige Zahl dazwischen, die beim Scrollen herunterzählt
+  const from = Number(sp.layers.countFrom || sp.value);
   spotEl.innerHTML = `
-    <button type="button" class="spot-media reveal" aria-label="${escapeHtml(sp.caption)}, ${escapeHtml(sp.date)} – vergrößern">
+    <div class="scene-sticky">
+      ${bgLayer(sp.layers.bg, -6, 0.16)}
+      <div class="spot-number" aria-hidden="true"><div class="spot-num"><span id="spotCount" data-from="${from}" data-to="${Number(sp.value)}">${from}</span><small>${escapeHtml(sp.unit)}</small></div></div>
+      <button type="button" class="spot-person" aria-label="${escapeHtml(sp.caption)}, ${escapeHtml(sp.date)} – Foto vergrößern">
+        ${personLayer(sp.layers.person, "", 12, 0.06)}
+      </button>
+      ${fxLayer(-30)}
+      <div class="spot-shade" aria-hidden="true"></div>
+      <div class="spot-text container">
+        <div class="spot-card">
+          <p class="eyebrow">${escapeHtml(sp.eyebrow)}${sp.date ? ` · ${escapeHtml(sp.date)}` : ""}</p>
+          <h2>${escapeHtml(sp.title)}</h2>
+          <p class="section-lead">${escapeHtml(sp.text)}</p>
+          <a href="#story" class="btn btn-ghost">Wie es dazu kam ↓</a>
+        </div>
+      </div>
+    </div>`;
+} else if (sp && sp.src) {
+  spotEl.classList.remove("scene", "scene--spot");
+  spotEl.classList.add("container", "spotlight--plain");
+  spotEl.removeAttribute("data-scene");
+  spotEl.innerHTML = `
+    <button type="button" class="spot-media spot-person reveal" aria-label="${escapeHtml(sp.caption)}, ${escapeHtml(sp.date)} – vergrößern">
       <img src="${escapeHtml(sp.src)}" alt="" loading="lazy" decoding="async"${sp.focus ? ` style="object-position:${escapeHtml(sp.focus)}"` : ""}>
-      ${sp.date ? `<span class="spot-date">${escapeHtml(sp.date)}</span>` : ""}
     </button>
     <div class="spot-text reveal">
       <p class="eyebrow">${escapeHtml(sp.eyebrow)}</p>
@@ -58,6 +92,28 @@ if (sp && sp.src) {
 } else {
   spotEl.remove();
 }
+
+/* ---------- Kapitel-Szenen ---------- */
+document.querySelectorAll("[data-chapter]").forEach((el) => {
+  const sc = site.scenes && site.scenes[el.dataset.chapter];
+  if (!sc) return el.remove();
+  if (sc.mono) el.classList.add("scene--mono");
+  el.innerHTML = `
+    <div class="scene-sticky">
+      ${bgLayer(sc.bg, -10, 0.14)}
+      <div class="scene-word"><span>${escapeHtml(sc.word)}</span></div>
+      ${personLayer(sc.person, "", 14, 0.1)}
+      ${fxLayer(-50)}
+      <div class="scene-shade"></div>
+      <div class="scene-caption container">
+        <p class="eyebrow">${escapeHtml(sc.eyebrow)}</p>
+        <p class="scene-title">${escapeHtml(sc.title)
+          .split(" ")
+          .map((w, i) => `<span style="--i:${i}">${w}</span>`)
+          .join(" ")}</p>
+      </div>
+    </div>`;
+});
 
 /* ---------- Über mich ---------- */
 const about = site.about;
@@ -302,7 +358,7 @@ compsEl.addEventListener("click", (e) => {
 });
 
 spotEl.addEventListener("click", (e) => {
-  if (!e.target.closest(".spot-media")) return;
+  if (!e.target.closest(".spot-person")) return;
   lbList = [{ src: sp.full || sp.src, caption: sp.caption, date: sp.date.slice(-4), tag: sp.eyebrow }];
   showImage(0);
   lightbox.showModal();
@@ -415,3 +471,88 @@ const observer = new IntersectionObserver(
 );
 
 document.querySelectorAll(".reveal, .lift, [data-count]").forEach((el) => observer.observe(el));
+
+/* ---------- Scroll-Szenen: Parallax-Ebenen, Fortschrittsbalken, Timeline ---------- */
+// Jede [data-scene] bekommt CSS-Variablen, die styles.css in Bewegungen übersetzt:
+//   --p  0→1  Fortschritt, solange die Szene "angepinnt" ist (sticky)
+//   --c  Parallax-Wert für die Ebenen (Hero: 0→1, Kapitel: −1→1 über den ganzen Durchlauf)
+//   --k  0→1  Zoom-Fortschritt
+const sceneEls = [...document.querySelectorAll("[data-scene]")];
+const progressBar = document.getElementById("scrollProgress");
+const spotCount = document.getElementById("spotCount");
+const timelineEl = document.getElementById("timeline");
+const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+let ticking = false;
+
+const updateScroll = () => {
+  ticking = false;
+  const vh = window.innerHeight;
+
+  sceneEls.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -50 || r.top > vh + 50) return; // nicht sichtbar -> nichts rechnen
+    const p = clamp(-r.top / Math.max(r.height - vh, 1));
+    const t = clamp((vh - r.top) / (r.height + vh));
+    const isHero = el.classList.contains("scene--hero");
+    el.style.setProperty("--p", p.toFixed(4));
+    el.style.setProperty("--c", (isHero ? p : t * 2 - 1).toFixed(4));
+    el.style.setProperty("--k", (isHero ? p : t).toFixed(4));
+
+    if (spotCount && el.contains(spotCount)) {
+      const from = Number(spotCount.dataset.from);
+      const to = Number(spotCount.dataset.to);
+      const q = easeOut(clamp((p - 0.05) / 0.55));
+      spotCount.textContent = Math.round(from + (to - from) * q);
+      el.classList.toggle("is-done", q >= 1);
+    }
+  });
+
+  if (timelineEl) {
+    const r = timelineEl.getBoundingClientRect();
+    timelineEl.style.setProperty("--fill", clamp((vh * 0.6 - r.top) / r.height).toFixed(4));
+  }
+
+  const max = document.documentElement.scrollHeight - vh;
+  progressBar.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max) : 0})`;
+};
+
+const requestScrollUpdate = () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(updateScroll);
+};
+
+if (reduceMotion) {
+  document.documentElement.classList.add("no-motion");
+  if (spotCount) spotCount.textContent = spotCount.dataset.to;
+  const updateBar = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max) : 0})`;
+  };
+  window.addEventListener("scroll", updateBar, { passive: true });
+  updateBar();
+} else {
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate);
+  updateScroll();
+}
+
+/* ---------- Hero-Video ---------- */
+// Lädt erst nach dem ersten Bild (schneller Start), kleinere Datei auf dem Handy,
+// gar nicht bei "Bewegung reduzieren" oder Datensparmodus. Pausiert außerhalb des Sichtfelds.
+const heroVideo = document.getElementById("heroVideo");
+const saveData = navigator.connection && navigator.connection.saveData;
+if (heroVideo && !reduceMotion && !saveData) {
+  const startVideo = () => {
+    heroVideo.src = window.innerWidth > 900 ? heroVideo.dataset.srcLg : heroVideo.dataset.srcSm;
+    heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-playing"), { once: true });
+    heroVideo.play().catch(() => {});
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) heroVideo.play().catch(() => {});
+      else heroVideo.pause();
+    }).observe(document.getElementById("hero"));
+  };
+  if (document.readyState === "complete") setTimeout(startVideo, 200);
+  else window.addEventListener("load", () => setTimeout(startVideo, 200), { once: true });
+}

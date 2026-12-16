@@ -40,6 +40,26 @@ nichts kaputt, die Seite ist dann nur etwas langsamer.
    Die Collage ordnet sich automatisch an (am besten 5 Fotos:
    1. Querformat, 2.+3. Hochformat, 4.+5. Querformat). `focus` steuert den Bildausschnitt.
 
+## Scroll-Animationen & Bildebenen
+
+Die Seite arbeitet mit **angepinnten Scroll-Szenen** aus mehreren Ebenen, die sich
+beim Scrollen unterschiedlich schnell bewegen (Parallax):
+
+| Szene | Hintergrund (`assets/layers/`) | Person (freigestellt) |
+| --- | --- | --- |
+| Hero | Video `assets/video/hero-gym-*.mp4` (Poster: `gym-*.webp`) | `cut-deadlift-*.webp` |
+| Topform | `locker-*.webp` + Zahl zählt 133 → 115 | `cut-topform-*.webp` |
+| Story | `rings-*.webp` | `cut-rings-*.webp` |
+| Bühne | `stage-*.webp` | `cut-stage-*.webp` |
+| Shooting | `cable-*.webp` | `cut-cable-*.webp` |
+
+- Hintergründe = Originalfoto, in dem die Person per KI (Nano Banana 3) entfernt wurde.
+- Personen = freigestellte **Originalfotos** (keine KI-Neuberechnung von Gesicht/Körper).
+- `fx-dust.webp` = Kreidestaub-Ebene im Vordergrund.
+- Hero-Video: KI-generiert (Happy Wan) aus dem leeren Studio, nahtlose 8-s-Schleife ohne Ton.
+- Texte der Szenen stehen in `content.js` unter `scenes` bzw. `spotlight.layers`.
+- Wer „Bewegung reduzieren“ eingestellt hat, bekommt alles statisch und kein Video.
+
 ## Impressum & Datenschutz
 
 `impressum.html` und `datenschutz.html` sind **Vorlagen**: Alle Angaben in
