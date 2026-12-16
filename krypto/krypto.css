@@ -269,6 +269,93 @@ h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
   .concept-intro h2 { font-size: clamp(2rem, 9vw, 3rem); }
 }
 
+/* ---------- SICHERHEIT ZUERST: Tresor ---------- */
+.safe {
+  --w: clamp(0, calc(var(--p) / 0.3), 1);              /* Rad dreht sich */
+  --o: clamp(0, calc((var(--p) - 0.28) / 0.2), 1);     /* Tür schwingt auf */
+}
+.safe .sticky { background: radial-gradient(ellipse at 70% 50%, #15140f 0%, var(--bg) 70%); }
+.safe-glow {
+  position: absolute; right: -10vw; top: 50%; width: 80vmax; height: 80vmax; translate: 0 -50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(245, 181, 63, 0.3), transparent 58%);
+  opacity: calc(0.15 + var(--o) * 0.85); transform: scale(calc(0.7 + var(--o) * 0.4));
+}
+.safe-vault {
+  position: absolute; right: 6vw; top: 50%; width: min(44vw, 74vh); aspect-ratio: 1;
+  transform: translateY(-50%) scale(calc(0.9 + var(--w) * 0.1));
+}
+.vault-hole {
+  position: absolute; inset: 3%; border-radius: 50%; overflow: hidden; background: #000;
+  box-shadow: 0 0 0 6px #24221d, 0 0 80px rgba(245, 181, 63, calc(var(--o) * 0.45));
+}
+.vault-hole img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.2 - var(--o) * 0.2)); }
+.vault-hole::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, calc(0.75 - var(--o) * 0.75)) 40%, rgba(0, 0, 0, 0.6) 100%);
+}
+.vault-door {
+  position: absolute; inset: 0; transform-origin: 2% 50%;
+  transform: perspective(1800px) rotateY(calc(var(--o) * -105deg));
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.vault-door .door { width: 100%; height: 100%; }
+.vault-door .wheel {
+  position: absolute; left: 50%; top: 50%; width: 54%; height: auto; translate: -50% -50%;
+  transform: rotate(calc(var(--w) * -540deg));
+}
+.safe-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(7, 7, 8, 0.85) 0%, rgba(7, 7, 8, 0.4) 45%, transparent 65%); }
+.safe-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; padding-top: max(92px, 11vh); }
+.safe-text > * { max-width: 540px; }
+.safe-text h2 { font-size: clamp(2.2rem, 4.2vw, 3.6rem); }
+.safe-lead { margin-bottom: 1.4rem; }
+.safe-sub { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.traps { list-style: none; display: grid; gap: 0.4rem; counter-reset: trap; }
+.trap {
+  counter-increment: trap; position: relative; padding: 0.45rem 0.9rem 0.5rem 2.7rem;
+  background: rgba(20, 20, 24, 0.75); border: 1px solid var(--line); border-radius: 12px;
+}
+.trap::before {
+  content: counter(trap); position: absolute; left: 0.8rem; top: 0.52rem; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.72rem; font-weight: 800; background: var(--grad); color: #140d00;
+}
+.trap b { display: block; font-size: 0.95rem; color: var(--gold-2); }
+.trap span { display: block; font-size: 0.83rem; color: var(--muted); line-height: 1.4; }
+.safe-sub, .trap, .safe-end { opacity: 0; transform: translateX(-24px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.safe-sub.on, .trap.on, .safe-end.on { opacity: 1; transform: none; }
+.safe-end { margin-top: 0.8rem; }
+@media (min-width: 901px) and (max-height: 860px) { .trap span { display: none; } .safe-lead { margin-bottom: 1rem; } }
+@media (min-width: 901px) and (max-height: 940px) { .safe-end p { display: none; } }
+.safe-end p { font-size: 0.95rem; color: var(--text); margin-bottom: 0.9rem; }
+@media (max-width: 900px) {
+  .safe-vault { right: auto; left: 50%; top: 84px; width: min(56vw, 34vh); transform: translateX(-50%) scale(calc(0.9 + var(--w) * 0.1)); }
+  .safe-glow { right: auto; left: 50%; top: 22vh; translate: -50% -50%; }
+  .safe-shade { background: linear-gradient(0deg, rgba(7, 7, 8, 0.95) 45%, rgba(7, 7, 8, 0.2) 75%, transparent); }
+  .safe-text { justify-content: flex-end; padding-top: 0; padding-bottom: 3vh; }
+  .safe-text h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); margin-bottom: 0.6rem; }
+  .safe-lead { font-size: 0.9rem; margin-bottom: 0.9rem; }
+  .trap { padding: 0.4rem 0.7rem 0.45rem 2.3rem; }
+  .trap::before { left: 0.6rem; top: 0.45rem; }
+  .trap span { display: none; }
+  .trap b { font-size: 0.88rem; }
+  .safe-end p { display: none; }
+  .safe-end { margin-top: 0.7rem; }
+}
+
+/* ---------- Security-Check (Add-on) ---------- */
+.addon {
+  margin-top: 1.4rem; display: grid; grid-template-columns: 0.9fr 1.1fr; overflow: hidden;
+  background: linear-gradient(140deg, #1f1806, var(--card) 60%); border: 1px solid rgba(245, 181, 63, 0.45); border-radius: var(--radius);
+}
+.addon-media img { width: 100%; height: 100%; object-fit: cover; min-height: 260px; }
+.addon-body { padding: 2.2rem 2rem; }
+.addon h3 { font-size: 2.6rem; margin: 0.3rem 0 0.4rem; }
+.addon ul { list-style: none; display: grid; gap: 0.6rem; margin-bottom: 1.6rem; }
+.addon li { padding-left: 1.7rem; position: relative; font-size: 0.95rem; }
+.addon li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+.addon-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.addon-foot .tier-price { margin: 0; }
+@media (max-width: 900px) { .addon { grid-template-columns: 1fr; } .addon-media img { max-height: 260px; } }
+
 /* ---------- Allgemeine Sections ---------- */
 .section { padding: clamp(5rem, 12vw, 9rem) 0; }
 .head { margin-bottom: 3.2rem; }
@@ -481,6 +568,6 @@ h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
 }
 .static .scene { height: auto !important; }
 .static .sticky { position: relative; height: auto; min-height: 100svh; }
-.static .rule, .static .plates b { opacity: 1; transform: none; }
+.static .rule, .static .plates b, .static .trap, .static .safe-sub, .static .safe-end { opacity: 1; transform: none; }
 .static .plan .sticky { padding-block: 6rem; }
 .static .track { flex-wrap: wrap; width: auto; transform: none !important; }

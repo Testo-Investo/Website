@@ -43,7 +43,7 @@
   const parallaxImgs = [...document.querySelectorAll(".card-media img")];
 
   // Ruhezustände, falls keine Animation gewünscht ist
-  const REST = { hero: 0, concept: 0.92, about: 0.65, summit: 1 };
+  const REST = { hero: 0, concept: 0.92, safe: 1, about: 0.65, summit: 1 };
 
   if (reduceMotion) {
     root.classList.add("static");
