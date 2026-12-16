@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sophia – Coaching für Selbstwert, Körper &amp; Beziehungen</title>
+  <meta name="description" content="Ganzheitliches Coaching für Frauen: Selbstwert stärken, den eigenen Körper annehmen, Bindungsmuster verstehen, gesund essen und Vertrauen in dich und das Leben entwickeln.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/hero.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo">Sophia<span>Coaching</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#themen">Themen</a>
+      <a href="#weg">Der Weg</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#angebot">Angebot</a>
+      <a href="#kontakt" class="btn btn-small">Erstgespräch</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO (Video) ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-media" id="heroMedia">
+        <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/images/hero.webp">
+          <source src="assets/video/hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-shade"></div>
+      </div>
+
+      <div class="hero-content" id="heroContent">
+        <p class="eyebrow split-in">Ganzheitliches Coaching für Frauen</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Komm nach Hause –</span></span>
+          <span class="line"><span><em>zu dir.</em></span></span>
+        </h1>
+        <p class="hero-sub split-in">Selbstwert, Körperliebe, gesunde Beziehungen und ein entspanntes Verhältnis zum Essen. Ich begleite dich dabei, dir selbst wieder zu vertrauen.</p>
+        <div class="hero-cta split-in">
+          <a href="#kontakt" class="btn">Kostenloses Erstgespräch</a>
+          <a href="#themen" class="btn btn-ghost">Wobei ich dir helfe</a>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+    </section>
+
+    <!-- ============ PARALLAX MANIFEST (Layers) ============ -->
+    <section class="manifest" id="manifest">
+      <div class="manifest-sticky">
+        <div class="layer layer-sky"   data-depth="0.08"><img src="assets/images/layer-sky.webp" alt=""></div>
+        <div class="sun" data-depth="0.15"></div>
+        <div class="layer layer-hills" data-depth="0.25"><img src="assets/images/layer-hills.webp" alt=""></div>
+        <div class="layer layer-sophia" id="layerSophia"><img src="assets/images/sophia-cutout.webp" alt="Sophia, Coach für Frauen"></div>
+        <div class="layer layer-grass" data-depth="0.6"><img src="assets/images/layer-grass.webp" alt=""></div>
+        <div class="petals" id="petals" aria-hidden="true"></div>
+
+        <div class="manifest-text">
+          <p class="manifest-line">Du musst dich nicht verändern,</p>
+          <p class="manifest-line">um <em>wertvoll</em> zu sein.</p>
+          <p class="manifest-line small">Du darfst dich nur wieder daran erinnern.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro section" id="intro">
+      <div class="container narrow">
+        <p class="eyebrow reveal">Kennst du das?</p>
+        <h2 class="fill-text" id="fillText">Du funktionierst, du gibst, du zweifelst an dir. Du vergleichst deinen Körper, verlierst dich in Beziehungen und hast beim Essen ein schlechtes Gewissen. Tief in dir weißt du: Da ist mehr. Da bist <em>du</em>.</h2>
+      </div>
+    </section>
+
+    <!-- ============ THEMEN (horizontal scroll) ============ -->
+    <section class="themen" id="themen">
+      <div class="themen-sticky">
+        <div class="themen-head">
+          <p class="eyebrow">Wobei ich dich begleite</p>
+          <h2>Sieben Wege <em>zurück zu dir</em></h2>
+          <div class="themen-counter"><span id="themenCount">01</span> / 07</div>
+        </div>
+        <div class="themen-track" id="themenTrack">
+
+          <article class="card">
+            <div class="card-img"><img src="assets/images/selbstwert.webp" alt="Sophia schreibt am Fenster in ihr Journal" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-num">01</span>
+              <h3>Selbstwert stärken</h3>
+              <p>Wir finden heraus, woher deine inneren Kritiker kommen und bauen einen Selbstwert auf, der nicht von Leistung, Aussehen oder Bestätigung abhängt.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="assets/images/koerper.webp" alt="Sophia mit der Hand auf dem Herzen in sonnigem Raum" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-num">02</span>
+              <h3>Körper annehmen &amp; ganzheitlich verbinden</h3>
+              <p>Raus aus dem Kampf gegen deinen Körper, hinein in Akzeptanz. Wir verbinden Kopf, Herz und Körper, damit du dich wieder bei dir zuhause fühlst.</p>
+            </div>
+          </article>
+
+          <article class="card card-text">
+            <div class="card-body">
+              <span class="card-num">03</span>
+              <h3>Bindungsmuster verstehen</h3>
+              <p>Warum ziehst du immer wieder ähnliche Menschen an? Warum klammerst du oder ziehst dich zurück? Wir ordnen dein Bindungsverhalten liebevoll ein, damit du verstehst, statt dich zu verurteilen.</p>
+              <div class="card-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="assets/images/dating.webp" alt="Sophia lacht entspannt in einem Café" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-num">04</span>
+              <h3>Dating &amp; Beziehungen</h3>
+              <p>Mit einem gesunden Selbstwert gehst du anders ins Dating: klar in deinen Grenzen, offen im Herzen und frei von dem Gefühl, dir Liebe verdienen zu müssen.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="assets/images/vertrauen.webp" alt="Sophia läuft barfuß am Strand bei Sonnenaufgang" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-num">05</span>
+              <h3>Vertrauen in dich &amp; das Leben</h3>
+              <p>Loslassen, was dich klein hält. Wir stärken dein Urvertrauen, damit du Entscheidungen aus Ruhe triffst, nicht aus Angst.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="assets/images/ernaehrung.webp" alt="Ein nährendes Frühstück mit Beeren, Feigen und Avocado-Brot" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-num">06</span>
+              <h3>Gesundes Essverhalten</h3>
+              <p>Ohne Verbote und ohne Diätdenken. Mit fundiertem Ernährungswissen speziell für Frauen findest du zu einem entspannten, nährenden Umgang mit Essen.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img"><img src="assets/images/erziehung.webp" alt="Babyschuhe, Holzklötze und ein Bilderbuch auf einer Decke" loading="lazy"></div>
+            <div class="card-body">
+              <span class="card-num">07</span>
+              <h3>Erziehungsfragen</h3>
+              <p>Du willst deinem Kind Sicherheit und Selbstwert mitgeben? Ich unterstütze dich bei Fragen rund um Erziehung, Bindung und einen liebevollen Familienalltag.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOKUS: ERNÄHRUNG (Bild-Reveal + Layer) ============ -->
+    <section class="focus section" id="ernaehrung">
+      <div class="container focus-grid">
+        <div class="focus-visual">
+          <div class="clip-reveal" data-speed="-0.08"><img src="assets/images/ernaehrung.webp" alt="" loading="lazy"></div>
+          <img class="focus-petal p1" src="assets/images/petal-2.webp" alt="" data-speed="0.25" loading="lazy">
+          <img class="focus-petal p2" src="assets/images/petal-7.webp" alt="" data-speed="-0.3" loading="lazy">
+        </div>
+        <div class="focus-text">
+          <p class="eyebrow reveal">Mein Herzensthema</p>
+          <h2 class="reveal">Essen darf wieder <em>Frieden</em> sein.</h2>
+          <p class="reveal">Viele Frauen verbinden Essen mit Kontrolle, Schuld oder Belohnung. Dabei ist dein Körper klug. Weil ich mich mit Ernährung, gerade für Frauen, gut auskenne, verbinde ich Wissen über Hormone, Zyklus und Nährstoffe mit der emotionalen Ebene.</p>
+          <ul class="checks reveal">
+            <li>Hunger- und Sättigungssignale wieder spüren</li>
+            <li>Emotionales Essen verstehen statt bekämpfen</li>
+            <li>Ernährung, die deinen Zyklus und deine Energie unterstützt</li>
+            <li>Kein Kalorienzählen, keine Verbote</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DER WEG ============ -->
+    <section class="weg section" id="weg">
+      <div class="container">
+        <div class="weg-head">
+          <p class="eyebrow reveal">So arbeiten wir zusammen</p>
+          <h2 class="reveal">Dein Weg in <em>vier Schritten</em></h2>
+        </div>
+        <div class="weg-steps" id="wegSteps">
+          <div class="weg-line"><span id="wegLine"></span></div>
+          <div class="step reveal">
+            <span class="step-dot"></span>
+            <span class="step-num">01</span>
+            <h3>Ankommen</h3>
+            <p>Im kostenlosen Erstgespräch lernen wir uns kennen. Du erzählst, was dich bewegt, und wir schauen, ob wir zusammenpassen.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step-dot"></span>
+            <span class="step-num">02</span>
+            <h3>Verstehen</h3>
+            <p>Wir schauen auf deine Muster: Glaubenssätze, Bindungsverhalten, deine Beziehung zu Körper und Essen. Ohne Bewertung.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step-dot"></span>
+            <span class="step-num">03</span>
+            <h3>Verankern</h3>
+            <p>Mit alltagstauglichen Übungen, Reflexion und Begleitung entwickelst du neue Wege, dir selbst zu begegnen.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step-dot"></span>
+            <span class="step-num">04</span>
+            <h3>Aufblühen</h3>
+            <p>Du triffst Entscheidungen aus Selbstwert heraus: im Dating, in Beziehungen, am Esstisch und im Leben.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÜBER MICH (Layer-Portrait) ============ -->
+    <section class="about section" id="ueber-mich">
+      <div class="container about-grid">
+        <div class="about-visual" id="aboutVisual">
+          <div class="about-arch" data-speed="0.12"></div>
+          <div class="about-ring" data-speed="-0.06"></div>
+          <img class="about-portrait" src="assets/images/sophia-cutout.webp" alt="Portrait von Sophia" data-speed="-0.04" loading="lazy">
+          <img class="about-petal a1" src="assets/images/petal-0.webp" alt="" data-speed="0.35" loading="lazy">
+          <img class="about-petal a2" src="assets/images/petal-5.webp" alt="" data-speed="-0.25" loading="lazy">
+          <img class="about-petal a3" src="assets/images/petal-11.webp" alt="" data-speed="0.18" loading="lazy">
+        </div>
+        <div class="about-text">
+          <p class="eyebrow reveal">Über mich</p>
+          <h2 class="reveal">Hi, ich bin <em>Sophia.</em></h2>
+          <p class="reveal">Ich weiß, wie es sich anfühlt, sich selbst nicht genug zu sein: im Spiegel, in Beziehungen und am Esstisch. Und ich weiß, wie befreiend es ist, wenn sich dieses Gefühl langsam verändert.</p>
+          <p class="reveal">Heute begleite ich Frauen dabei, ihren Selbstwert aufzubauen, ihren Körper anzunehmen und eine ganzheitliche Verbindung zu sich selbst herzustellen. Mein Wissen rund um Ernährung für Frauen fließt dabei genauso ein wie mein Blick auf Bindung, Beziehungen und Familie.</p>
+          <p class="signature reveal">Sophia</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATEMENT (Video-Band) ============ -->
+    <section class="statement" id="statement">
+      <div class="statement-bg" data-speed="-0.2"><img src="assets/images/vertrauen.webp" alt="" loading="lazy"></div>
+      <div class="statement-inner">
+        <p class="statement-big" id="marquee"><span>Selbstwert · Körperliebe · Vertrauen · Bindung · Nährung · Leichtigkeit · </span><span>Selbstwert · Körperliebe · Vertrauen · Bindung · Nährung · Leichtigkeit · </span></p>
+      </div>
+    </section>
+
+    <!-- ============ ANGEBOT ============ -->
+    <section class="angebot section" id="angebot">
+      <div class="container">
+        <div class="angebot-head">
+          <p class="eyebrow reveal">Angebot</p>
+          <h2 class="reveal">Finde dein <em>passendes Format</em></h2>
+        </div>
+        <div class="offers">
+          <div class="offer reveal">
+            <span class="offer-tag">Start</span>
+            <h3>Erstgespräch</h3>
+            <p class="offer-price">kostenlos · 30 Min.</p>
+            <p>Wir lernen uns kennen, klären dein Anliegen und schauen, welcher Weg zu dir passt.</p>
+            <a href="#kontakt" class="btn btn-ghost-dark">Termin anfragen</a>
+          </div>
+          <div class="offer offer-featured reveal">
+            <span class="offer-tag">Beliebt</span>
+            <h3>1:1 Coaching</h3>
+            <p class="offer-price">individuelle Begleitung</p>
+            <p>Regelmäßige Sessions zu Selbstwert, Körperakzeptanz, Bindung, Dating &amp; Beziehungen. Mit Impulsen und Begleitung zwischen den Terminen.</p>
+            <a href="#kontakt" class="btn">Jetzt anfragen</a>
+          </div>
+          <div class="offer reveal">
+            <span class="offer-tag">Fokus</span>
+            <h3>Essverhalten &amp; Ernährung</h3>
+            <p class="offer-price">Begleitung für Frauen</p>
+            <p>Ein liebevoller, wissensbasierter Weg zu einem gesunden Essverhalten. Ohne Diät, mit Blick auf Körper und Gefühle.</p>
+            <a href="#kontakt" class="btn btn-ghost-dark">Mehr erfahren</a>
+          </div>
+        </div>
+        <p class="offer-note reveal">Auch für <strong>Erziehungsfragen</strong> kannst du ein Einzelgespräch buchen.</p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq section" id="faq">
+      <div class="container narrow">
+        <p class="eyebrow reveal">Häufige Fragen</p>
+        <h2 class="reveal">Gut zu <em>wissen</em></h2>
+        <details class="reveal">
+          <summary>Für wen ist das Coaching?</summary>
+          <p>Für Frauen, die sich mehr Selbstwert, Frieden mit ihrem Körper, gesündere Beziehungen oder einen entspannteren Umgang mit Essen wünschen. Und für Mütter und Eltern mit Erziehungsfragen.</p>
+        </details>
+        <details class="reveal">
+          <summary>Findet das Coaching online statt?</summary>
+          <p>Ja, die Sessions finden bequem per Video-Call statt. So kannst du dir den Raum dafür ganz einfach in deinen Alltag holen.</p>
+        </details>
+        <details class="reveal">
+          <summary>Ist Coaching eine Therapie?</summary>
+          <p>Nein. Coaching ersetzt keine Psychotherapie oder ärztliche Behandlung. Bei einer diagnostizierten Essstörung oder psychischen Erkrankung wende dich bitte an entsprechende Fachstellen. Coaching kann eine Therapie aber gut ergänzen.</p>
+        </details>
+        <details class="reveal">
+          <summary>Wie schnell merke ich Veränderungen?</summary>
+          <p>Das ist individuell. Viele Frauen spüren schon nach den ersten Gesprächen mehr Klarheit und Leichtigkeit. Nachhaltige Veränderung braucht Zeit, und genau dabei begleite ich dich.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="kontakt section" id="kontakt">
+      <div class="kontakt-bg" data-speed="-0.15"><img src="assets/images/layer-sky.webp" alt="" loading="lazy"></div>
+      <div class="container kontakt-grid">
+        <div class="kontakt-text">
+          <p class="eyebrow reveal">Kontakt</p>
+          <h2 class="reveal">Bereit, dich <em>selbst</em> wiederzufinden?</h2>
+          <p class="reveal">Schreib mir ein paar Zeilen zu deinem Anliegen. Ich melde mich innerhalb von 48 Stunden für dein kostenloses Erstgespräch.</p>
+        </div>
+        <form class="kontakt-form reveal" id="contactForm">
+          <label>Name<input type="text" name="name" required autocomplete="name"></label>
+          <label>E-Mail<input type="email" name="email" required autocomplete="email"></label>
+          <label>Thema
+            <select name="thema">
+              <option>Selbstwert</option>
+              <option>Körper &amp; ganzheitliche Verbindung</option>
+              <option>Bindungsmuster</option>
+              <option>Dating &amp; Beziehungen</option>
+              <option>Vertrauen in mich &amp; das Leben</option>
+              <option>Essverhalten &amp; Ernährung</option>
+              <option>Erziehungsfragen</option>
+            </select>
+          </label>
+          <label>Deine Nachricht<textarea name="nachricht" rows="4"></textarea></label>
+          <button type="submit" class="btn">Erstgespräch anfragen</button>
+          <p class="form-note" id="formNote"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#top" class="logo">Sophia<span>Coaching</span></a>
+      <p>Selbstwert · Körper · Beziehungen · Ernährung</p>
+      <nav><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
