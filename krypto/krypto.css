@@ -423,23 +423,11 @@ h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
 .about .sticky { background: #000; }
 .about-bg { transform: scale(calc(1.15 - var(--p) * 0.12)); }
 .about-bg::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
-.about-num {
-  position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; pointer-events: none;
-  font-family: var(--display); font-size: clamp(14rem, 48vw, 44rem); line-height: 1;
-  color: transparent; -webkit-text-stroke: 2px rgba(245, 181, 63, 0.4);
-  transform: translateX(14vw) translateY(calc((0.5 - var(--p)) * 20vh));
-}
 .about-person { z-index: 2; display: flex; align-items: flex-end; justify-content: flex-end; padding-right: 10vw; }
 .about-person img {
   width: auto; height: 94vh; object-fit: contain; object-position: bottom;
   transform: translateY(calc((1 - var(--p)) * 18vh)) scale(calc(0.92 + var(--p) * 0.12));
   transform-origin: 50% 100%;
-}
-.about-coins { z-index: 3; display: grid; place-items: center; }
-.about-coins img {
-  width: 150vw; height: auto; max-width: none; object-fit: contain;
-  transform: translateY(calc(60vh - var(--p) * 130vh)) scaleX(-1) rotate(12deg);
-  opacity: 0.8;
 }
 .about-shade { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 40%, transparent 70%), linear-gradient(0deg, var(--bg), transparent 25%); }
 .about-text {
@@ -453,7 +441,6 @@ h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
 @media (max-width: 900px) {
   .about-person { justify-content: center; padding-right: 0; }
   .about-person img { height: 78vh; }
-  .about-num { transform: translateY(calc((0.5 - var(--p)) * 20vh)); }
   .about-shade { background: linear-gradient(0deg, rgba(0, 0, 0, 0.95) 10%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.2)); }
   .about-text { justify-content: flex-end; padding-bottom: 8vh; }
   .about-text p { font-size: 0.95rem; }
