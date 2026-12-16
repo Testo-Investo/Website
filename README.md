@@ -1,16 +1,21 @@
-# Testo-Investo Krypto + Testo · Iron Journey
+# Testo · Iron Journey + Testo-Investo Krypto
 
-Zwei Seiten in einem Repository, statisches HTML/CSS/JS ohne Build-Prozess:
+Zwei eigenständige Seiten mit zwei eigenen Links, gemeinsam über GitHub Pages veröffentlicht
+(statisches HTML/CSS/JS, kein Build-Prozess):
 
-| Seite | Dateien | Inhalt |
+| Seite | Link | Dateien |
 | --- | --- | --- |
-| **Startseite – Testo-Investo Krypto** | `index.html`, `krypto.css`, `krypto.js`, Bilder in `assets/krypto/` | Krypto-Coaching: Einstieg, Wallet, Börse, Trading, Pakete, FAQ, Kontakt |
-| **Iron Journey** | `iron-journey.html`, `styles.css`, `script.js`, `content.js` | Bodybuilding-Story, Wettkämpfe, Shootings, Progress-Galerie |
+| **Bodybuilding – Iron Journey** | `https://testo-investo.github.io/Website/` | `index.html`, `styles.css`, `script.js`, `content.js` |
+| **Investment – Testo-Investo Krypto** | `https://testo-investo.github.io/Website/krypto/` | `krypto/index.html`, `krypto/krypto.css`, `krypto/krypto.js`, Bilder in `assets/krypto/` |
+
+Beide Seiten nutzen den gemeinsamen Ordner `assets/` sowie `impressum.html` und `datenschutz.html`.
+Die Krypto-Seite verlinkt im Abschnitt „Über mich“ und im Footer auf die Iron Journey;
+die Iron-Journey-Seite verlinkt nicht auf die Krypto-Seite.
 
 ## Testo-Investo Krypto – Scroll-Szenen
 
-Jede Szene ist ein angepinnter Abschnitt (`[data-scene]`). `krypto.js` setzt beim Scrollen
-die CSS-Variable `--p` (0 → 1); `krypto.css` berechnet daraus alle Bewegungen der Bildebenen.
+Jede Szene ist ein angepinnter Abschnitt (`[data-scene]`). `krypto/krypto.js` setzt beim Scrollen
+die CSS-Variable `--p` (0 → 1); `krypto/krypto.css` berechnet daraus alle Bewegungen der Bildebenen.
 Elemente mit `data-at="0.4"` werden eingeblendet, sobald die Szene 40 % erreicht hat.
 
 | Szene | Ebenen |
@@ -31,7 +36,7 @@ Geldanlage kann je nach Ausgestaltung erlaubnispflichtig sein, das bitte einmal 
 
 ---
 
-# Iron Journey (`iron-journey.html`)
+# Iron Journey (`index.html`)
 
 Persönliche Bodybuilding-Seite: Story als Zeitstrahl, Vorher/Nachher-Regler,
 Progress-Galerie mit Jahresfilter und Lightbox, Bestleistungen.
@@ -124,7 +129,7 @@ Beim Umzug von `testo-investo.github.io/Website/` auf eine eigene Domain anpasse
 python3 -m http.server 8000
 ```
 
-Danach `http://localhost:8000` (Krypto) bzw. `http://localhost:8000/iron-journey.html` öffnen.
+Danach `http://localhost:8000` (Iron Journey) bzw. `http://localhost:8000/krypto/` (Krypto) öffnen.
 
 ## Hosting mit GitHub Pages
 
