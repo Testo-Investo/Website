@@ -18,7 +18,7 @@ window.SITE = {
   profile: {
     name: "Testo",
     title: "Iron Journey",
-    tagline: "22 Jahre. 45 Kilo mehr. Null Abkürzungen – nur Eisen, Reis mit Hähnchen und eine Engelsgeduld.",
+    tagline: "Seit 22 Jahren trainiere ich. In der Zeit bin ich von 70 auf 115 Kilo gekommen, mit viel Training, Disziplin beim Essen und Geduld.",
     startYear: 2004,
     heroImage: "assets/shootings/2017/kreuzheben.jpg", // Hinweis: das Titelbild steht zusätzlich direkt in index.html (schnelleres Laden)
     instagram: "", // z. B. "https://instagram.com/deinname"
@@ -33,8 +33,8 @@ window.SITE = {
     eyebrow: "Topform 2026",
     value: 115,
     unit: "kg",
-    title: "Die beste Form meines Lebens.",
-    text: "Januar 2026: Diätstart mit 133 Kilo. Acht Monate später: 115 Kilo, trocken wie Knäckebrot und breiter als die Kabinentür. 22 Jahre Eisen – und es wird immer noch besser.",
+    title: "Meine bisher beste Form.",
+    text: "Im Januar 2026 habe ich mit 133 Kilo die Diät angefangen. Acht Monate später war ich bei 115 Kilo und so trocken wie noch nie. Nach 22 Jahren Training bin ich damit richtig zufrieden.",
     caption: "Topform – 115 kg",
     focus: "50% 20%",
     // Bildebenen für die Scroll-Animation (Hintergrund ohne Person + freigestellte Person)
