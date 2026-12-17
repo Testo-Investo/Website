@@ -153,7 +153,7 @@ h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
 .hero-coins { z-index: 3; display: grid; place-items: center; }
 .hero-coins img {
   width: 140vw; height: auto; max-width: none; object-fit: contain;
-  transform: translateY(calc(18vh - var(--p) * 95vh)) scale(calc(1 + var(--p) * 0.9)) rotate(calc(var(--p) * -8deg));
+  transform: translate(var(--coins-x, 24vw), calc(18vh - var(--p) * 95vh)) scale(calc(1 + var(--p) * 0.9)) rotate(calc(var(--p) * -8deg));
   opacity: 0.95;
 }
 .hero-shade {
@@ -189,7 +189,8 @@ h3 { font-size: 1.6rem; margin-bottom: 0.6rem; }
 
 @media (max-width: 900px) {
   .hero-person { justify-content: center; }
-  .hero-person img { width: 105vw; max-width: none; margin-right: 0; max-height: 60vh; }
+  .hero-coins img { --coins-x: -14vw; }
+  .hero-person img { width: 92vw; max-width: none; margin-right: 0; max-height: 50vh; }
   .hero-shade {
     background: linear-gradient(0deg, var(--bg) 0%, rgba(7, 7, 8, 0.2) 45%, rgba(7, 7, 8, 0.85) 100%), rgba(7, 7, 8, calc(0.25 + var(--p) * 0.35));
   }
